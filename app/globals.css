@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --color-gold: #f7b500;
+  --color-cyan: #00d4ff;
+  --color-green: #00ff88;
+  --color-purple: #a78bfa;
+  --bg-primary: #0a0a0f;
+  --bg-card: #1a1a2e;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: white;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Glow utilities */
+.glow-gold { box-shadow: 0 0 16px rgba(247, 181, 0, 0.5); }
+.glow-cyan { box-shadow: 0 0 16px rgba(0, 212, 255, 0.5); }
+.glow-green { box-shadow: 0 0 16px rgba(0, 255, 136, 0.5); }
+.glow-purple { box-shadow: 0 0 16px rgba(167, 139, 250, 0.5); }
+
+/* Keyframe animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes levelUp {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+.animate-neon-flicker { animation: neonFlicker 2s ease-in-out infinite; }
+.animate-spin-slow { animation: spinSlow 8s linear infinite; }
+
+/* Gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f7b500, #ffcc00, #ff8c00);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer effect */
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
